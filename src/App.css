@@ -379,3 +379,81 @@ body.dark .task-info p {
 .task-actions .delete-btn:hover {
   background-color: #d32f2f;
 }
+
+/* Task Form Layout */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  resize: none; /* Prevents text area from stretching */
+}
+
+.task-textarea {
+  min-height: 70px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+/* Priority dropdown color indicators */
+.priority-select.placeholder {
+  color: #777;
+}
+
+.priority-select.low {
+  color: #0b9e43; /* green */
+  font-weight: 600;
+}
+
+.priority-select.medium {
+  color: #e68900; /* orange */
+  font-weight: 600;
+}
+
+.priority-select.high {
+  color: #d93025; /* red */
+  font-weight: 600;
+}
+
+/* Focus effect */
+.task-form input:focus,
+.task-form textarea:focus,
+.task-form select:focus {
+  outline: none;
+  border-color: #0078ff;
+  box-shadow: 0 0 5px rgba(0, 120, 255, 0.4);
+}
+
+/* Add Task button */
+.add-task-btn {
+  background-color: #0078ff;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.add-task-btn:hover {
+  background-color: #005fcc;
+}
+
+/* Error message */
+.error {
+  color: red;
+  font-size: 14px;
+  margin-top: 4px;
+}
