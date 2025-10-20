@@ -1,18 +1,29 @@
+
+/* Make the entire layout fit perfectly on any device */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Ensure root container doesn’t overflow */
 #root {
-  max-width: 1280px;
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 1rem;
   text-align: center;
 }
 
 
-/* -------------------------------------------------
-   🌟 Global Styles
--------------------------------------------------- */
+
 :root {
   --color-bg-light: #f6f8fa;
   --color-bg-dark: #1e1e1e;
-  --color-text-light: #333;
+  --color-text-light: #222;
   --color-text-dark: #f9f9f9;
   --color-primary: #0078ff;
   --color-accent: #00c4b4;
@@ -22,20 +33,16 @@
   --transition: 0.3s ease;
 }
 
-/* -------------------------------------------------
-   🌞 Light Theme
--------------------------------------------------- */
+/* Light and Dark Modes */
 body.light {
   background-color: var(--color-bg-light);
   color: var(--color-text-light);
 }
 
-/* -------------------------------------------------
-   🌚 Dark Theme
--------------------------------------------------- */
 body.dark {
   background-color: var(--color-bg-dark);
   color: var(--color-text-dark);
+  transition: var(--transition);
 }
 
 /* -------------------------------------------------
@@ -50,6 +57,7 @@ body.dark {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   transition: var(--transition);
 }
+
 
 body.dark .app-container {
   background: #2a2a2a;
@@ -66,15 +74,9 @@ h1 {
   margin-bottom: 1rem;
 }
 
-h2, h3, h4 {
-  text-align: left;
-  color: var(--color-text-light);
-}
-
-body.dark h2,
-body.dark h3,
-body.dark h4 {
-  color: var(--color-text-dark);
+h3 {
+  color: inherit;
+  margin: 0;
 }
 
 /* -------------------------------------------------
@@ -83,12 +85,14 @@ body.dark h4 {
 .task-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   background-color: rgba(0, 120, 255, 0.05);
   padding: 20px;
   border-radius: var(--radius);
   margin-bottom: 20px;
 }
+
+
 
 body.dark .task-form {
   background-color: rgba(255, 255, 255, 0.05);
@@ -97,12 +101,41 @@ body.dark .task-form {
 .task-form input,
 .task-form textarea,
 .task-form select {
-  padding: 10px;
+  padding: 12px;
+  margin-right: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  outline: none;
+  width: 100%;
+  transition: var(--transition);
+}
+.task-form input,
+.task-form textarea,
+.task-form select {
+  display: block;
+  width: calc(100% - 24px); /* gives equal width with inner space */
+  padding: 12px;
+  margin: 0 auto; /* centers fields */
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   font-size: 1rem;
   outline: none;
   transition: var(--transition);
+  box-sizing: border-box; /* ensures padding doesn’t break layout */
+}
+
+
+.task-form textarea {
+  resize: none; /* prevent dragging/stretching */
+  min-height: 70px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.task-form select {
+  appearance: none;
+  background-color: #fff;
 }
 
 body.dark .task-form input,
@@ -117,9 +150,30 @@ body.dark .task-form select {
 .task-form textarea:focus,
 .task-form select:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 4px var(--color-primary);
+  box-shadow: 0 0 5px rgba(0, 120, 255, 0.4);
 }
 
+/* Priority select colors */
+.priority-select.placeholder {
+  color: #888;
+}
+
+.priority-select.low {
+  color: #0b9e43;
+  font-weight: 600;
+}
+
+.priority-select.medium {
+  color: #e68900;
+  font-weight: 600;
+}
+
+.priority-select.high {
+  color: #d93025;
+  font-weight: 600;
+}
+
+/* Add Task button */
 .add-task-btn {
   background-color: var(--color-primary);
   color: #fff;
@@ -128,120 +182,132 @@ body.dark .task-form select {
   font-size: 1rem;
   border-radius: var(--radius);
   cursor: pointer;
-  align-self: flex-end;
+  align-self: center;
   transition: var(--transition);
 }
 
 .add-task-btn:hover {
   background-color: var(--color-accent);
-  transform: scale(1.02);
+  transform: scale(1.03);
+}
+
+/* Error text */
+.error {
+  color: var(--color-danger);
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 /* -------------------------------------------------
-   ✅ Task List
+   ✅ Task List & Cards
 -------------------------------------------------- */
 .task-list {
   list-style: none;
-  padding-left: 0;
+  padding: 0;
   margin-top: 10px;
 }
 
-.task-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  background-color: #ffffff;
-  padding: 15px;
-  border-radius: var(--radius);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  margin-bottom: 10px;
-  transition: var(--transition);
-  animation: fadeInUp 0.4s ease;
-}
-
-body.dark .task-list li {
-  background-color: #333;
-}
-
-.task-list li:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 10px rgba(0, 120, 255, 0.2);
-}
-
-.task-list li.completed {
-  text-decoration: line-through;
-  opacity: 0.7;
-}
-
-/* -------------------------------------------------
-   📄 Task Info
--------------------------------------------------- */
-.task-info h4 {
-  margin: 0;
+.task-card {
+  background: #fff;
   color: var(--color-text-light);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: var(--transition);
 }
 
-body.dark .task-info h4 {
+body.dark .task-card {
+  background: #333;
   color: var(--color-text-dark);
 }
 
-.task-info p {
-  font-size: 0.9rem;
-  color: #666;
-  margin: 4px 0 0;
+.task-card.completed {
+  opacity: 0.7;
+  transform: scale(0.98);
 }
 
-body.dark .task-info p {
-  color: #ccc;
+.inactive-text {
+  text-decoration: line-through;
+  color: #888 !important;
 }
 
-/* -------------------------------------------------
-   🚀 Priority Badges
--------------------------------------------------- */
-.priority {
-  margin-left: 10px;
-  font-size: 0.85rem;
+/* Header */
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Priority Badge */
+.task-priority {
   font-weight: bold;
-  padding: 2px 8px;
+  padding: 4px 10px;
   border-radius: 6px;
-  color: white;
+  font-size: 0.85rem;
 }
 
-.priority.low {
-  background-color: #28a745;
-}
-.priority.medium {
-  background-color: #ffc107;
-  color: #333;
-}
-.priority.high {
-  background-color: #dc3545;
+.task-priority.low {
+  background-color: #e8f5e9;
+  color: #0b9e43;
 }
 
-/* -------------------------------------------------
-   🎛️ Action Buttons
--------------------------------------------------- */
+.task-priority.medium {
+  background-color: #fff2cc;
+  color: #e68900;
+}
+
+.task-priority.high {
+  background-color: #ffe5e5;
+  color: #d93025;
+}
+
+/* Description */
+.task-desc {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: inherit;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+/* Actions */
 .task-actions {
   display: flex;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.task-actions button {
+.done-btn, .delete-btn {
   border: none;
-  border-radius: var(--radius);
-  padding: 6px 10px;
+  padding: 8px 14px;
+  border-radius: 6px;
   cursor: pointer;
-  color: white;
   font-size: 0.9rem;
   transition: var(--transition);
+  color: white;
 }
 
-.toggle-btn {
-  background-color: var(--color-primary);
+.done-btn {
+  background-color: #0078ff;
 }
 
-.toggle-btn:hover {
-  background-color: var(--color-accent);
+.done-btn:hover {
+  background-color: #005fcc;
+}
+
+.done-btn.undo {
+  background-color: #6c757d;
+}
+
+.done-btn.undo:hover {
+  background-color: #5a6268;
 }
 
 .delete-btn {
@@ -249,11 +315,11 @@ body.dark .task-info p {
 }
 
 .delete-btn:hover {
-  background-color: #ff7875;
+  background-color: #c0392b;
 }
 
 /* -------------------------------------------------
-   🌙 Theme Toggle
+   🌗 Theme Toggle
 -------------------------------------------------- */
 .theme-toggle {
   background: none;
@@ -271,189 +337,115 @@ body.dark .task-info p {
   color: white;
 }
 
-/* -------------------------------------------------
-   💨 Animations
--------------------------------------------------- */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+/* ---------------------------------------------
+📱 Responsive Design
+--------------------------------------------- */
 
-/* -------------------------------------------------
-   📱 Responsive Design
--------------------------------------------------- */
+/* For small screens (phones) */
 @media (max-width: 600px) {
   .app-container {
-    padding: 20px;
-    margin: 20px;
+    padding: 16px;
+    margin: 0;
+  }
+
+  /* Stack all form elements vertically */
+  .task-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .task-form input,
+  .task-form textarea,
+  .task-form select {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .add-task-btn {
+    width: 100%;
+  }
+
+  /* Task cards remain neat and compact */
+  .task-card {
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .task-header {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+  }
+
+  .task-desc {
+    font-size: 0.95rem;
+    word-wrap: break-word;
   }
 
   .task-actions {
     flex-direction: column;
-    align-items: flex-end;
+    align-items: stretch;
+    gap: 8px;
   }
 
   .task-actions button {
     width: 100%;
+    font-size: 0.95rem;
   }
 }
 
+/* For medium screens (tablets) */
+@media (min-width: 601px) and (max-width: 900px) {
+  .task-form {
+    flex-direction: column;
+    gap: 12px;
+  }
 
-/* ✅ Container for each task item */
-.task-card {
-  background-color: var(--card-bg, #f8f9fa);
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column; /* keeps layout vertical */
-  gap: 8px;
-  overflow: hidden; /* prevents inner overflow */
-  transition: all 0.3s ease;
+  .task-form input,
+  .task-form textarea,
+  .task-form select {
+    width: 100%;
+  }
+
+  .task-actions {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .task-actions button {
+    flex: 1;
+  }
 }
 
-.task-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+/* For larger screens (desktop) */
+@media (min-width: 901px) {
+  .task-form {
+    display: flex;
+   
+    align-items: center;
+    gap: 16px;
+  }
+
+  .task-form input,
+  .task-form textarea,
+  .task-form select {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .add-task-btn {
+    flex: 0;
+    padding: 10px 20px;
+  }
+
+  .task-actions {
+    flex-direction: row;
+    gap: 10px;
+  }
 }
 
-/* ✅ Task header (title + buttons) stay aligned */
-.task-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap; /* allows wrapping on small screens */
-  gap: 8px;
-}
-
-/* ✅ Description text stays readable, wrapped and limited */
-.task-desc {
-  font-size: 0.95rem;
-  color: #333;
-  line-height: 1.4;
-  max-height: 4.5em; /* show ~3 lines max */
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: normal; /* wrap long words */
-  word-wrap: break-word;
-}
-
-/* ✅ Button group is contained within card */
-.task-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap; /* prevent overflow on mobile */
-}
-
-.task-actions button {
-  flex: 1;
-  padding: 8px 12px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-/* Done and Delete button styles */
-.task-actions .done-btn {
-  background-color: #4caf50;
-  color: white;
-}
-
-.task-actions .done-btn:hover {
-  background-color: #43a047;
-}
-
-.task-actions .delete-btn {
-  background-color: #f44336;
-  color: white;
-}
-
-.task-actions .delete-btn:hover {
-  background-color: #d32f2f;
-}
-
-/* Task Form Layout */
-.task-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 1.5rem;
-}
-
-.task-form input,
-.task-form textarea,
-.task-form select {
-  padding: 10px;
-  font-size: 15px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  width: 100%;
-  resize: none; /* Prevents text area from stretching */
-}
-
-.task-textarea {
-  min-height: 70px;
-  max-height: 150px;
-  overflow-y: auto;
-}
-
-/* Priority dropdown color indicators */
-.priority-select.placeholder {
-  color: #777;
-}
-
-.priority-select.low {
-  color: #0b9e43; /* green */
-  font-weight: 600;
-}
-
-.priority-select.medium {
-  color: #e68900; /* orange */
-  font-weight: 600;
-}
-
-.priority-select.high {
-  color: #d93025; /* red */
-  font-weight: 600;
-}
-
-/* Focus effect */
-.task-form input:focus,
-.task-form textarea:focus,
-.task-form select:focus {
-  outline: none;
-  border-color: #0078ff;
-  box-shadow: 0 0 5px rgba(0, 120, 255, 0.4);
-}
-
-/* Add Task button */
-.add-task-btn {
-  background-color: #0078ff;
-  color: #fff;
-  border: none;
-  padding: 10px;
-  font-size: 15px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.add-task-btn:hover {
-  background-color: #005fcc;
-}
-
-/* Error message */
-.error {
-  color: red;
-  font-size: 14px;
-  margin-top: 4px;
-}
